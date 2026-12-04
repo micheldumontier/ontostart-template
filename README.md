@@ -8,14 +8,14 @@ A collection of ontologies published with [OntoStart](https://github.com/micheld
 2. In a clone of it (you need `git` and [uv](https://docs.astral.sh/uv/)), run init with the w3id.org name you want (lower case letters, digits and `-`), your GitHub account and the repository name:
 
    ```
-   uvx --from git+https://github.com/micheldumontier/ontostart@v1.15 ontostart init --w3id NAME --owner OWNER --repo REPO
+   uvx --from git+https://github.com/micheldumontier/ontostart@v1.16 ontostart init --w3id NAME --owner OWNER --repo REPO
    ```
 
    This fills in `ontostart.yaml`, the example ontology's IRIs, `.github/workflows/w3id-pr.yml`, and writes `apache/web/NAME/.htaccess` and `README.md`.
 3. Commit and push to `main`. The first run builds the example ontology and creates the `gh-pages` branch.
 4. Enable Pages: Settings > Pages > Deploy from branch, `gh-pages`, `/ (root)`.
 5. Create the environment `ontostart-secrets` (Settings > Environments), limited to the `main` branch, with these secrets:
-   * `W3ID_TOKEN`: a classic personal access token with scopes `repo`, `read:org` and `workflow`.
+   * `W3ID_TOKEN`: a classic personal access token with scopes `public_repo` and `workflow` (add `read:org` if your fork of w3id.org belongs to an organisation).
    * `GIST_TOKEN` (optional, for badges): a fine-grained token with Gists read and write. Also put the gist's id in `gist_id` in `ontostart.yaml`.
    * `ONTOEXPLORER_TOKEN` (optional, for OntoExplorer): an OntoExplorer API key with `write` scope. When set, each push to `main` registers or refreshes this collection's published ontologies in OntoExplorer. See [Publish to OntoExplorer](#publish-to-ontoexplorer).
 6. Run the workflow **Propose w3id.org redirects** from the Actions tab. It opens a pull request on [perma-id/w3id.org](https://github.com/perma-id/w3id.org) for `https://w3id.org/NAME/`.
